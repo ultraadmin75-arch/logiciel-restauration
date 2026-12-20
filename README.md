@@ -1,0 +1,45 @@
+# Logiciel restauration
+
+Le premier logiciel de la gamme : la gestion complète d'un restaurant, de la caisse à la marge. Il est construit sur un **châssis** commun à toutes les niches et sur des **modules** réutilisables.
+
+## Voir le prototype
+
+- **En ligne :** https://ultraadmin75-arch.github.io/logiciel-restauration/ (le lien marche une fois GitHub Pages activé)
+- **En local :** télécharger `index.html` et l'ouvrir dans un navigateur.
+
+Le restaurant « Le Comptoir du Port » et toutes ses données sont des exemples. En haut de l'écran, **« Voir comme »** fait passer de l'espace du patron à chaque appareil : caisses, écran cuisine, tablette réserve, écran de salle.
+
+Codes de démo :
+
+| Personne | Rôle | Code |
+|---|---|---|
+| Karim | Patron | 0000 |
+| Sofia | Manager | 1234 |
+| Léa | Caissière | 1111 |
+| Boubou | Serveur | 2222 |
+| Serveur (code commun) | Serveur | 7777 |
+| Mehdi | Cuisinier | 3333 |
+| Julie | Cuisinière | 4444 |
+| Hugo | Commis | 5555 |
+
+Les données restent dans le navigateur de chacun. Le bouton « Réinitialiser » remet la démo à zéro.
+
+## Les documents
+
+| Document | Contenu |
+|---|---|
+| [docs/chassis.md](docs/chassis.md) | Les règles communes à tous les logiciels : châssis, gabarit des modules, accès, caisse, chaîne de données |
+| [docs/architecture-restaurant.md](docs/architecture-restaurant.md) | L'inventaire complet du logiciel restaurant : 15 familles, 76 blocs, inspirés de plus de 40 éditeurs |
+| [docs/decisions.md](docs/decisions.md) | Les décisions prises et les questions encore ouvertes |
+
+## Faire un retour
+
+Ouvrez une **issue** (onglet *Issues*, puis *New issue*, modèle « Retour sur le prototype ») : **une remarque par issue**, avec l'écran concerné et une capture si possible. Chaque issue est ensuite reprise, corrigée dans le prototype, puis fermée.
+
+## Organisation du dépôt
+
+```
+index.html            le prototype (un seul fichier, sans installation)
+docs/                 les documents de référence
+.github/ISSUE_TEMPLATE  le modèle de retour
+```

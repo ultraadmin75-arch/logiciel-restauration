@@ -1,0 +1,23 @@
+# Décisions et questions ouvertes
+
+## Décidé
+
+| Sujet | Décision |
+|---|---|
+| Structure | Châssis commun, puis modules (familles), puis outils et blocs, puis fonctionnalités |
+| Gabarit d'un module | 4 onglets identiques partout : Tableau de bord, Interfaces, Réglages, Base de données |
+| Taille d'un module | 3 à 5 outils de terrain dans l'onglet Interfaces |
+| Accès | D'abord par appareil et par module ; nom puis code ; seuls les autorisés apparaissent |
+| Comptes | Nominatif ou code commun, au choix du patron ; un code par personne, le même partout |
+| Caisse | Fond compté et écart attribués à la personne qui tient la caisse |
+| Analyse | L'écart théorique contre réel et le chiffre d'affaires théorique vont dans le tableau de bord du module concerné (Achats) ; l'Accueil rassemble tout |
+| Achats | 5 outils : liste urgente d'appoint, intégration achat, liste complète, inventaire et comptage, dernière liste créée |
+| Pertes | Saisies là où elles arrivent (cuisine, réserve), réunies dans le tableau de bord |
+| Marché | International ; la France est un pack pays parmi d'autres |
+
+## À trancher
+
+- **Module « Pilotage & marge » :** supprimé dans le prototype, ses analyses étant réparties dans les tableaux de bord. Faut-il un module d'analyse transversal en plus de l'Accueil ?
+- **Téléphone du patron :** application complète en mode admin, ou simple accès à l'Accueil et aux alertes ?
+- **Téléphone personnel du salarié :** planning, échanges de créneaux, pointage. À prévoir dans le module Équipe ?
+- **Ordre de construction** des modules suivants : réservations, commande en ligne sans commission, fidélité, hygiène, compta.
