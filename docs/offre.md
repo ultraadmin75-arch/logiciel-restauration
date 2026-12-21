@@ -16,7 +16,7 @@ Le site du restaurant n'est pas une option payante : c'est ce qui justifie les f
 - Création et personnalisation du site, à la marque du restaurant
 - **Click & collect** : commandes à emporter sans commission (les plateformes prennent 10 à 30 % par commande) — le plus important
 - Inscription à la carte de fidélité (crée la fiche client)
-- La roue : récompense l'inscription et la visite (jamais un avis, interdit par Google), avec un bouton « Laisser un avis Google » à côté
+- La roue : le client laisse un avis Google (sans note imposée), s'inscrit à la fidélité, puis tente de gagner un cadeau. Objectif : augmenter la réputation. Risque assumé : les règles de Google interdisent les contreparties aux avis.
 - QR codes à poser sur les tables et près de la caisse, menant chacun à une page dédiée
 - Branchement de la fiche Google (horaires, lien de commande)
 - Saisie de la carte, des fiches et paramétrage des postes

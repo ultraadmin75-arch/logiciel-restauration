@@ -45,6 +45,12 @@ Chaque demande de la conversation est une ligne de cette liste. Une ligne n'est 
 - **Fiche client** (nouveau type) : onglets Infos de base, Toutes les infos, Menu (commandes), Caisse (visites, total), Fidélité (points, à découvrir). Elle est la passerelle entre le site, la caisse et la fidélité.
 - **Compte** : abonnement mensuel + section « Mise en place (une fois) » qui liste ce qu'elle comprend. Nouveau document `docs/offre.md`.
 
-## Point de vigilance
+## Roue (décision de l'équipe, 21 h 28)
 
-- La roue ne peut pas récompenser un avis Google : la politique de Google interdit d'offrir une contrepartie pour un avis, et les avis obtenus ainsi peuvent être supprimés. Dans le prototype, la roue récompense l'inscription à la fidélité et la visite, et le bouton d'avis est séparé, sans condition.
+- [x] L'avis Google est une condition obligatoire : sans avis, impossible de tourner la roue (pas de bouton « continuer sans avis »)
+- [x] On demande juste un avis, sans demander de note : le client met ce qu'il veut
+- [x] Le message : laissez un avis et tentez de gagner un cadeau
+- [x] Parcours : 1. laisser son avis (ouvre la page d'avis Google du restaurant) → 2. inscription à la fidélité (nom, téléphone, accord) → 3. roue, un tour par visite
+- [x] Demande d'avis aussi après un click & collect retiré (SMS préparé, lien vers la roue) et par les QR codes sur les tables
+- Limite technique : Google ne confirme pas qu'un avis a été publié ; l'étape 1 est validée quand le client ouvre la page d'avis.
+- Risque noté et assumé par l'équipe : les règles de Google interdisent les contreparties aux avis ; des avis peuvent être supprimés par Google.

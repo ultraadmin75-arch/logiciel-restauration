@@ -72,6 +72,7 @@ async def main():
              ('fiche fournisseur',[('c','[data-a=nav][data-x=fiches]'),('c','[data-a=ft][data-x=fsr]'),('c','tr.cl[data-a=fiche]')]),
              ('site fidélité',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=carte]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="carte.site1"]'),('c','[data-a=siteTab][data-x=fid]')]),
              ('site roue',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=carte]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="carte.site1"]'),('c','[data-a=siteTab][data-x=roue]')]),
+             ('site roue après avis',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=carte]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="carte.site1"]'),('c','[data-a=siteTab][data-x=roue]'),('c','a[data-rev]')]),
              ('supprimer une liste',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=achats]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="achats.de1"]'),('c','[data-a=lDel]')]),
              ('home onglet déléguées',[('c','[data-a=nav][data-x=home]'),('c','[data-a=ht][data-x=deleg]')]),
              ('home onglet en cours',[('c','[data-a=nav][data-x=home]'),('c','[data-a=ht][data-x=cours]')]),
