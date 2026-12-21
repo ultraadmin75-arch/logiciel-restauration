@@ -22,7 +22,7 @@ Chaque module s'ouvre sur les mêmes quatre onglets :
 3. **Base de données** : la bibliothèque des fiches du module. De haut en bas : la ligne des familles (avec « + ajouter » au bout), puis la ligne Rechercher, Créer une fiche, Paramétrage, Importer, puis la liste. Elle se travaille surtout au démarrage, puis de temps en temps.
 4. **Réglages**, au bout à droite : fiche descriptive, utilisateurs, appareils de chaque outil, envois automatiques d'alertes, notice partageable, réglages internes avec « revenir au défaut ».
 
-Une étoile permet de choisir l'onglet sur lequel un module s'ouvre (et, de la même façon, l'onglet sur lequel s'ouvrent les fiches).
+Une étoile permet de choisir l'onglet sur lequel un module s'ouvre ; la même étoile existe sur les onglets des fiches et sur ceux de l'Accueil.
 
 Un module regroupe un univers de tâches cohérent (par exemple, les achats). On ne découpe pas à l'excès : en dessous de 3 outils de terrain, le module est trop petit.
 
@@ -30,9 +30,9 @@ Un module regroupe un univers de tâches cohérent (par exemple, les achats). On
 
 - Une seule base pour tous les modules. La fiche ingrédient sert à la carte, aux achats, à la cuisine, à l'hygiène, à la livraison.
 - Chaque fiche affiche **où elle est utilisée** (les plats et les menus qui contiennent cet ingrédient) et **quels modules peuvent l'exploiter**, y compris ceux que le client n'a pas encore pris.
-- **Une fiche est découpée en onglets** : Infos de base (nom, famille, unité : ce qui est commun), Toutes les infos, puis un onglet par module qui utilise la fiche (Carte & menus, Achats & stocks, Écran cuisine…, y compris les modules à découvrir). Chaque onglet ne montre que ce qui sert au module ; un doublon entre deux modules n'est pas un problème. On pense module par module, comme des Lego, au lieu d'inventer une fiche géante.
+- **Toute fiche est découpée en onglets** (ingrédients, fournitures, plats, menus, fournisseurs et types créés par le client) : Infos de base (nom, famille, unité : ce qui est commun), Toutes les infos, puis un onglet par module qui utilise la fiche (Carte & menus, Achats & stocks, Écran cuisine…, y compris les modules à découvrir). Chaque onglet ne montre que ce qui sert au module ; un doublon entre deux modules n'est pas un problème. On pense module par module, comme des Lego, au lieu d'inventer une fiche géante.
 - **Accès limité** : un employé sans grade ne voit que les Infos de base et l'onglet de son module, et peut y faire ses modifications.
-- **Ajouter une caractéristique**, en bas de chaque onglet : nom, type (texte, nombre, oui/non) et onglets où elle apparaît, éventuellement plusieurs modules. Exemple : le degré d'alcool, que le client ajoute lui-même s'il vend de l'alcool, sans qu'on l'impose par défaut. L'IA propose les caractéristiques utiles selon la famille.
+- **Ajouter une caractéristique**, en bas de chaque onglet : nom, type (texte, nombre, oui/non) et onglets où elle apparaît, éventuellement plusieurs modules. Exemple : le degré d'alcool, que le client ajoute lui-même s'il vend de l'alcool, sans qu'on l'impose par défaut. Une caractéristique peut avoir un effet : celle-ci, cochée « impacte la TVA », fait proposer 20 % pour tout plat qui contient l'ingrédient (pack France). L'IA propose les caractéristiques utiles selon la famille.
 - Le client peut créer ses propres types de fiches (par exemple « dépenses exceptionnelles ») et ses familles (« + ajouter » au bout de chaque ligne).
 - Prix d'achat enregistré hors taxe, avec son taux de TVA.
 
@@ -56,7 +56,7 @@ Sur l'Accueil, le bloc « À faire » a cinq onglets : **À faire maintenant, D�
 2. **Envoyer au tableau de bord du module** ;
 3. **Gérer lui-même**.
 
-Dans les deux premiers cas, il peut ajouter une **note (consigne)**. L'employé voit l'alerte en arrivant sur son poste, et répond **En cours, Plus tard ou Fait** ; sa réponse s'affiche chez le patron. « Plus tard » demande un délai : une fois dépassé, l'alerte revient dans « À faire maintenant ». En cochant « envoyer automatiquement », toutes les prochaines alertes du même type partent directement au même destinataire (réglable dans les Réglages du module).
+Dans les deux premiers cas, il peut ajouter une **note (consigne)**. L'employé voit l'alerte en arrivant sur son poste, et répond **En cours, Plus tard, Besoin d'aide (avec un commentaire) ou Fait** ; sa réponse s'affiche chez le patron. Un « Besoin d'aide » remonte dans « À faire maintenant ». « Plus tard » demande un délai : une fois dépassé, l'alerte revient dans « À faire maintenant ». En cochant « envoyer automatiquement », toutes les prochaines alertes du même type partent directement au même destinataire (réglable dans les Réglages du module).
 
 ## 6. La caisse
 
