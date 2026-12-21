@@ -47,10 +47,10 @@ async def main():
             for mt in ['dash','interfaces','fiches','reglages']:
                 S.append((f'module {m}/{mt}',[('c','[data-a=nav][data-x=modules]'),('c',f'[data-a=mod][data-x={m}]'),('c',f'[data-a=mt][data-x={mt}]')]))
         # outils
-        tools=['caisse.pos1','caisse.ti1','caisse.tk1','cuisine.kds1i','cuisine.pe1','cuisine.ft1','carte.edit1','carte.board1','carte.poster1','achats.ur1','achats.ig1','achats.li1','achats.inv1','achats.de1','equipe.st1','equipe.dr1','equipe.ap1','equipe.jo1']
+        tools=['caisse.pos1','caisse.ti1','caisse.tk1','cuisine.kds1i','cuisine.pe1','cuisine.ft1','carte.edit1','carte.board1','carte.poster1','carte.borne1','carte.cc1','carte.site1','achats.ur1','achats.ig1','achats.li1','achats.inv1','achats.de1','equipe.st1','equipe.dr1','equipe.ap1','equipe.jo1']
         for t in tools: S.append((f'outil {t}',[('c','[data-a=nav][data-x=modules]'),('c',f'[data-a=mod][data-x={t.split(".")[0]}]'),('c','[data-a=mt][data-x=interfaces]'),('c',f'.tool[data-x="{t}"]')]))
         # fiches : chaque type, chaque onglet
-        for ft,tabs in [('ing',['base','all','carte','achats','cuisine','hygiene','livraison']),('plat',['base','all','carte','caisse','cuisine','achats','ligne','livraison','fidelite','vitrine']),('menu',['base','all','carte','caisse','achats','ligne']),('fsr',['base','all','achats','finance']),('dep',['base','all','achats','finance']),('fourn',['base','all','achats','hygiene'])]:
+        for ft,tabs in [('ing',['base','all','carte','achats','cuisine','hygiene','livraison']),('plat',['base','all','carte','caisse','cuisine','achats','livraison','fidelite']),('menu',['base','all','carte','caisse','achats']),('fsr',['base','all','achats','finance']),('dep',['base','all','achats','finance']),('fourn',['base','all','achats','hygiene']),('client',['base','all','carte','caisse','fidelite'])]:
             for tb in tabs: S.append((f'fiche {ft}/{tb}',[('c','[data-a=nav][data-x=fiches]'),('c',f'[data-a=ft][data-x={ft}]'),('c','tr.cl[data-a=fiche]'),('c',f'[data-a=ftab][data-x={tb}]')]))
         # modales
         S+= [('modale déléguer',[('c','[data-a=nav][data-x=home]'),('c','[data-a=deleg]'),('c','[data-a=dgTo][data-x=dash]')]),
@@ -70,11 +70,14 @@ async def main():
              ('modale e-mails préparés',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=achats]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="achats.li1"]'),('c','[data-a=ldGen]'),('c','[data-a=oStart]'),('c','[data-a=oGo]')]),
              ('liste ouverte en magasin',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=achats]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="achats.de1"]'),('c','[data-a=lOpen]')]),
              ('fiche fournisseur',[('c','[data-a=nav][data-x=fiches]'),('c','[data-a=ft][data-x=fsr]'),('c','tr.cl[data-a=fiche]')]),
+             ('site fidélité',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=carte]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="carte.site1"]'),('c','[data-a=siteTab][data-x=fid]')]),
+             ('site roue',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=carte]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="carte.site1"]'),('c','[data-a=siteTab][data-x=roue]')]),
+             ('supprimer une liste',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=achats]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="achats.de1"]'),('c','[data-a=lDel]')]),
              ('home onglet déléguées',[('c','[data-a=nav][data-x=home]'),('c','[data-a=ht][data-x=deleg]')]),
              ('home onglet en cours',[('c','[data-a=nav][data-x=home]'),('c','[data-a=ht][data-x=cours]')]),
             ]
         # postes
-        for dv,u,pn,mod in [('caisse1','boubou','2222',None),('caisse1','karim','0000',None),('kds1','mehdi','3333',None),('tab1','hugo','5555','achats'),('tab1','sofia','1234','achats'),('salle1',None,None,None),('caisse2',None,None,None)]:
+        for dv,u,pn,mod in [('caisse1','boubou','2222',None),('caisse1','karim','0000',None),('kds1','mehdi','3333',None),('tab1','hugo','5555','achats'),('tab1','sofia','1234','achats'),('salle1',None,None,None),('borne1d',None,None,None),('caisse2',None,None,None)]:
             acts=[('s','[data-c=sim]',dv)]
             if mod: acts.append(('c',f'[data-a=dmod][data-x={mod}]'))
             S.append((f'poste {dv} connexion',list(acts)))

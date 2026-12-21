@@ -30,6 +30,7 @@ Les données restent dans le navigateur de chacun. Le bouton « Réinitialiser �
 |---|---|
 | [docs/chassis.md](docs/chassis.md) | Les règles communes à tous les logiciels : châssis, gabarit des modules, accès, caisse, chaîne de données |
 | [docs/architecture-restaurant.md](docs/architecture-restaurant.md) | L'inventaire complet du logiciel restaurant : 15 familles, 76 blocs, inspirés de plus de 40 éditeurs |
+| [docs/offre.md](docs/offre.md) | La structure de l’offre : abonnement mensuel et frais de mise en place |
 | [docs/decisions.md](docs/decisions.md) | Les décisions prises et les questions encore ouvertes |
 | [docs/retours/](docs/retours/) | Chaque retour reçu, découpé en liste de contrôle : une ligne par demande, cochée une fois faite et testée |
 
