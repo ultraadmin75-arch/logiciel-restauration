@@ -35,7 +35,8 @@ Un module regroupe un univers de tâches cohérent (par exemple, les achats). On
 - **Ajouter une caractéristique**, en bas de chaque onglet : nom, type (texte, nombre, oui/non) et onglets où elle apparaît, éventuellement plusieurs modules. Exemple : le degré d'alcool, que le client ajoute lui-même s'il vend de l'alcool, sans qu'on l'impose par défaut. Une caractéristique peut avoir un effet : celle-ci, cochée « impacte la TVA », fait proposer 20 % pour tout plat qui contient l'ingrédient (pack France). L'IA propose les caractéristiques utiles selon la famille.
 - Le client peut créer ses propres types de fiches (par exemple « dépenses exceptionnelles ») et ses familles (« + ajouter » au bout de chaque ligne).
 - Prix d'achat enregistré hors taxe, avec son taux de TVA.
-- **Portion** d'un ingrédient : comment il est pris concrètement (cuillère, verre, moitié, quart, fraction ou quantité libre). Les recettes se saisissent en nombre de portions ; l'appli calcule le poids et le coût.
+- **Colis et unité** (remplacent le contenant) : le colis est ce qu'on achète (24 pièces, 1 kg, 1 bouteille) avec son prix ; l'unité est le poids ou le volume d'une pièce (33 cl, 75 cl, une tomate de 150 g). Les achats entrent en colis, le stock sort en unités.
+- **Portion** d'un ingrédient (elle se découpe sur l'unité) : comment il est pris concrètement (cuillère, verre, moitié, quart, fraction ou quantité libre). Les recettes se saisissent en nombre de portions ; l'appli calcule le poids et le coût.
 - **Mise à zéro d'un stock** : l'appli demande le motif (perte, casse, réévaluer, je ne sais pas). « Réévaluer » recoupe les ventes et corrige la taille des portions et le coût réel des plats.
 
 ## 4. Les accès
