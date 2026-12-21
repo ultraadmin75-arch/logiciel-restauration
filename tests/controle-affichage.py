@@ -25,7 +25,7 @@ CHECK = r"""
 async def run(pg,label,acts):
     for a in acts:
         try:
-            if a[0]=='c': await pg.click(a[1],timeout=1500)
+            if a[0]=='c': await pg.click(a[1]+' >> visible=true',timeout=1500)
             elif a[0]=='s': await pg.eval_on_selector(a[1],"(e,v)=>{if(e.tagName==='SELECT'){e.value=v}else{e.value=v}e.dispatchEvent(new Event('change',{bubbles:true}))}",a[2])
             elif a[0]=='p':
                 for k in a[1]: await pg.click(f'[data-a=pk][data-x="{k}"]',timeout=1500)
@@ -65,7 +65,11 @@ async def main():
              ('modale clôture',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=caisse]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="caisse.ti1"]'),('c','[data-a=drClose]')]),
              ('modale il n’y en a plus',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=cuisine]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="cuisine.kds1i"]'),('c','[data-a=kdsMiss]')]),
              ('modale écran plein',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=carte]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="carte.board1"]'),('c','[data-a=boardBig]')]),
-             ('modale mise à zéro réévaluer',[('c','[data-a=nav][data-x=fiches]'),('c','[data-a=ft][data-x=ing]'),('c','tr.cl[data-x="ing|huile"]'),('c','[data-a=ftab][data-x=achats]'),('c','[data-a=stockFix]'),('s','[data-c=sf]','0'),('c','[data-a=sfSave]'),('c','[data-a=zO][data-x=reev]')]),
+             ('modale mise à zéro réévaluer',[('c','[data-a=nav][data-x=fiches]'),('c','[data-a=ft][data-x=ing]'),('c','tr.cl[data-x="ing|huile"]'),('c','[data-a=ftab][data-x=achats]'),('c','[data-a=stockFix]'),('s','[data-c=sf]','0'),('c','[data-a=sfSave]'),('s','[data-c=zP][data-x=casse]','40'),('s','[data-c=zP][data-x=reev]','60')]),
+             ('modale envoyer la commande',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=achats]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="achats.li1"]'),('c','[data-a=ldGen]'),('c','[data-a=oStart]')]),
+             ('modale e-mails préparés',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=achats]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="achats.li1"]'),('c','[data-a=ldGen]'),('c','[data-a=oStart]'),('c','[data-a=oGo]')]),
+             ('liste ouverte en magasin',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=achats]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="achats.de1"]'),('c','[data-a=lOpen]')]),
+             ('fiche fournisseur',[('c','[data-a=nav][data-x=fiches]'),('c','[data-a=ft][data-x=fsr]'),('c','tr.cl[data-a=fiche]')]),
              ('home onglet déléguées',[('c','[data-a=nav][data-x=home]'),('c','[data-a=ht][data-x=deleg]')]),
              ('home onglet en cours',[('c','[data-a=nav][data-x=home]'),('c','[data-a=ht][data-x=cours]')]),
             ]

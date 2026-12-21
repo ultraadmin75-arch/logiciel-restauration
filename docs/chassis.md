@@ -22,7 +22,7 @@ Chaque module s'ouvre sur les mêmes quatre onglets :
 3. **Base de données** : la bibliothèque des fiches du module. De haut en bas : la ligne des familles (avec « + ajouter » au bout), puis la ligne Rechercher, Créer une fiche, Paramétrage, Importer, puis la liste. Elle se travaille surtout au démarrage, puis de temps en temps.
 4. **Réglages**, au bout à droite : fiche descriptive, utilisateurs, appareils de chaque outil, envois automatiques d'alertes, notice partageable, réglages internes avec « revenir au défaut ».
 
-Une étoile permet de choisir l'onglet sur lequel un module s'ouvre ; la même étoile existe sur les onglets des fiches et sur ceux de l'Accueil.
+Sur téléphone, dans un module, ces quatre onglets remplacent la barre du bas (la flèche de retour reste en haut). Une étoile permet de choisir l'onglet sur lequel un module s'ouvre ; la même étoile existe sur les onglets des fiches et sur ceux de l'Accueil.
 
 Un module regroupe un univers de tâches cohérent (par exemple, les achats). On ne découpe pas à l'excès : en dessous de 3 outils de terrain, le module est trop petit.
 
@@ -37,7 +37,8 @@ Un module regroupe un univers de tâches cohérent (par exemple, les achats). On
 - Prix d'achat enregistré hors taxe, avec son taux de TVA.
 - **Colis et unité** (remplacent le contenant) : le colis est ce qu'on achète (24 pièces, 1 kg, 1 bouteille) avec son prix ; l'unité est le poids ou le volume d'une pièce (33 cl, 75 cl, une tomate de 150 g). Les achats entrent en colis, le stock sort en unités.
 - **Portion** d'un ingrédient (elle se découpe sur l'unité) : comment il est pris concrètement (cuillère, verre, moitié, quart, fraction ou quantité libre). Les recettes se saisissent en nombre de portions ; l'appli calcule le poids et le coût.
-- **Mise à zéro d'un stock** : l'appli demande le motif (perte, casse, réévaluer, je ne sais pas). « Réévaluer » recoupe les ventes et corrige la taille des portions et le coût réel des plats.
+- **Seuil d'alerte** : saisi en unités (12 canettes). Il déclenche l'alerte et alimente la liste urgente.
+- **Mise à zéro d'un stock** : l'appli demande le motif, ou plusieurs avec leur part en % ou en quantité (perte, casse, réévaluer, je ne sais pas, et des motifs créés par l'utilisateur). « Réévaluer » recoupe les ventes et corrige la taille des portions et le coût réel des plats.
 
 ## 4. Les accès
 
