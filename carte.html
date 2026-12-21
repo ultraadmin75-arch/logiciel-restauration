@@ -42,6 +42,7 @@ h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-si
 </style>
 <header class="top"><div class="w">
 <h1>11 modules deviennent <span class="big">7 mondes</span></h1>
+<p class="lead" style="margin-bottom:0"><b>Validé le 21 décembre 2026 et en place dans la démo.</b></p>
 <p class="lead">Chaque monde couvre tout un univers du restaurant : on achète un monde, on a tout ce qui va avec. Même châssis, mêmes 4 onglets, une seule bibliothèque de fiches derrière.</p>
 <div class="merge" id="merge"></div>
 </div></header>
@@ -156,7 +157,7 @@ h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-si
 .kpi{font-size:13.5px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
 </style>
 <section id="mondes" style="background:var(--card)"><div class="w">
-<h2>La proposition : un module = un monde complet</h2>
+<h2>Les 7 mondes : un module = un monde complet</h2>
 <p class="lead">Ce qui sert le même métier, la même personne ou le même lieu est réuni. Chaque monde garde 3 à 5 outils de terrain ; ce qui dépasse devient une fonction d’un outil existant.</p>
 <div class="worlds" id="worlds"></div>
 </div></section>
@@ -217,7 +218,7 @@ foot{display:block}
 <h2>À trancher avant de développer</h2>
 <p class="lead">Ces points changent la forme des mondes ou l’offre commerciale.</p>
 <div class="qs" id="qs"></div>
-<p style="font-size:13px;color:var(--mute);margin-top:28px">État au 21 décembre 2026, d’après la démo en ligne et les retours de l’associé. Les noms des outils marqués « nouveau » ne sont pas encore dans la démo.</p>
+<p style="font-size:13px;color:var(--mute);margin-top:28px">État au 21 décembre 2026, d’après la démo en ligne et les retours de l’associé. Le planning et pointage, les réservations, les relevés HACCP et la livraison sont dans la démo ; Clients & fidélité et Finance y sont « à découvrir ».</p>
 </div></section>
 
 <script>
@@ -227,7 +228,7 @@ const F={ing:['Ingrédient','In'],fourn:['Fourniture','Fo'],plat:['Plat','Pl'],m
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* hero : fusion */
-const merge=[['salle',['Caisse','Réservations & plan de salle']],['cuisine',['Écran cuisine','HACCP & températures']],['menu',['Menu','Livraison client']],['clients',['Fidélité','Campagnes SMS & e-mail']],['achats',['Achats & stocks','Approvisionnement']],['equipe',['Équipe & accès','+ Planning (nouveau)']],['finance',['Compta & clôtures']]];
+const merge=[['salle',['Caisse','Réservations & plan de salle']],['cuisine',['Écran cuisine','HACCP & températures']],['menu',['Menu','Livraison client']],['clients',['Fidélité','Campagnes SMS & e-mail']],['achats',['Achats & stocks','Approvisionnement']],['equipe',['Équipe & accès','+ Planning et pointage']],['finance',['Compta & clôtures']]];
 document.getElementById('merge').innerHTML=merge.map(([k,o])=>`<div class="mg">${o.map((x,i)=>(i?'<div class="plus">+</div>':'')+`<div class="old${x.startsWith('+')?' new':''}">${e(x.replace('+ ',''))}</div>`).join('')}<div class="arr">↓</div><div class="wd" style="background:${W[k].c}">${e(W[k].n)}</div></div>`).join('');
 
 /* modules aujourd'hui */
@@ -252,7 +253,7 @@ cuisine:{p:'Produire, tracer, garder la cuisine conforme.',a:'Écran cuisine + H
 menu:{p:'L’offre et tous les canaux où le client commande.',a:'Menu + livraison client',t:[['Plats et menus',['plat','menu','ing']],['Affichage écran et papier',['plat','menu']],['Borne de commande',['plat','menu','client']],['Click & collect et livraison',['plat','menu','client']],['Site, QR codes et roue',['client']]],k:'Food cost, ventes par canal, commandes en ligne, avis Google obtenus'},
 clients:{p:'Connaître ses clients et les faire revenir.',a:'Fidélité + Campagnes SMS & e-mail',t:[['Fichier clients',['client']],['Points et récompenses',['client','plat']],['Cartes cadeaux',['client']],['Campagnes SMS et e-mail',['client']]],k:'Clients actifs, clients perdus, fréquence de visite, retour des campagnes'},
 achats:{p:'Du seuil d’alerte à la marge réelle.',a:'Achats & stocks + approvisionnement',t:[['Liste urgente',['ing','fourn','fsr']],['Liste complète',['ing','fourn','fsr']],['Intégration achat',['ing','fourn','fsr','dep']],['Inventaire et comptage',['ing','fourn']],['Listes créées et tournées',['fsr']]],k:'Sous le seuil, théorique contre réel, pertes, hausses de prix, valeur du stock'},
-equipe:{p:'Qui travaille, quand, et sur quoi il a la main.',a:'Équipe & accès + Planning (nouveau)',t:[['Personnel et codes',['perso']],['Rôles et droits',['perso']],['Appareils',['app','perso']],['Planning et pointage',['perso']],['Journal des connexions',['perso','app']]],k:'Présents, heures prévues contre pointées, connexions du jour'},
+equipe:{p:'Qui travaille, quand, et sur quoi il a la main.',a:'Équipe & accès + Planning et pointage',t:[['Personnel et codes',['perso']],['Rôles et droits',['perso']],['Appareils',['app','perso']],['Planning et pointage',['perso']],['Journal des connexions',['perso','app']]],k:'Présents, heures prévues contre pointées, connexions du jour'},
 finance:{p:'Clôturer, déclarer, connaître son résultat.',a:'Compta & clôtures',t:[['Clôtures certifiées',['perso']],['Résultat du jour',['plat','ing','dep']],['Export comptable',['fsr','dep']],['Factures fournisseurs',['fsr','dep']]],k:'Résultat du jour et du mois, TVA à payer, factures à régler'}};
 document.getElementById('worlds').innerHTML=Object.entries(T).map(([k,x])=>{const fs=[...new Set(x.t.flatMap(t=>t[1]))];return `<article class="wc"><div class="wh" style="background:${W[k].c}"><h3>${e(W[k].n)}</h3><p>${e(x.p)}</p></div><div class="wb"><div class="lab">Réunit : ${e(x.a)}</div><div class="tl">${x.t.map((t,i)=>`<div><i style="background:${W[k].c}">${i+1}</i>${e(t[0])}</div>`).join('')}</div><div><div class="lab" style="margin-bottom:5px">Fiches utilisées</div><div class="fi">${fs.map(f=>`<span class="fb">${e(F[f][0])}</span>`).join('')}</div></div><div class="kpi"><span class="lab">Tableau de bord</span><br>${e(x.k)}</div></div></article>`}).join('');
 
@@ -288,9 +289,6 @@ draw();
 /* questions */
 const Q=[['Livraison : coupée en deux ou un monde à part ?','Proposé : la livraison client va dans Menu, l’approvisionnement dans Achats. Un monde Logistique séparé seulement si le client a une vraie flotte de livreurs.'],
 ['Site, QR codes et roue : Menu ou Clients ?','Aujourd’hui dans Menu, comme demandé. Ils remplissent pourtant le fichier clients et la fidélité : à confirmer.'],
-['Réservations dans Salle & encaissement ?','Même lieu, même équipe, même écran de salle. À valider avec les restaurants qui réservent beaucoup.'],
-['HACCP dans Cuisine ?','Logique pour un restaurant indépendant. Un groupe avec un responsable qualité pourrait vouloir un monde à part.'],
-['Planning et pointage','Nouvel outil proposé dans Équipe. À confirmer avant de l’ajouter à la démo.'],
 ['Un monde = un prix ?','Quels mondes sont dans l’offre de base, lesquels en option, et ce que couvrent les frais de mise en place.'],
 ['Qui crée un type de fiche ?','Le patron seulement, ou aussi le manager ? Et qui choisit les caractéristiques visibles par monde.']];
 document.getElementById('qs').innerHTML=Q.map(([a,b])=>`<div class="q"><b>${e(a)}</b><span>${e(b)}</span></div>`).join('');

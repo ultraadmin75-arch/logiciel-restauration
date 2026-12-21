@@ -4,7 +4,7 @@ Le premier logiciel de la gamme : la gestion complète d'un restaurant, de la ca
 
 ## Voir le prototype
 
-- **En ligne :** https://ultraadmin75-arch.github.io/logiciel-restauration/ (le lien marche une fois GitHub Pages activé)
+- **En ligne :** https://ultraadmin75-arch.github.io/logiciel-restauration/ 
 - **En local :** télécharger `index.html` et l'ouvrir dans un navigateur.
 
 Le restaurant « Le Comptoir du Port » et toutes ses données sont des exemples. En haut de l'écran, **« Voir comme »** fait passer de l'espace du patron à chaque appareil : caisses, écran cuisine, tablette réserve, écran de salle.
@@ -23,6 +23,10 @@ Codes de démo :
 | Hugo | Commis | 5555 |
 
 Les données restent dans le navigateur de chacun. Le bouton « Réinitialiser » remet la démo à zéro.
+
+## La carte des modules
+
+https://ultraadmin75-arch.github.io/logiciel-restauration/carte.html : les 7 mondes, l'écran commun, le parcours de connexion, la bibliothèque des fiches et les écrans qui les utilisent.
 
 ## Les documents
 

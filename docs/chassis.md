@@ -24,7 +24,9 @@ Chaque module s'ouvre sur les mêmes quatre onglets :
 
 Sur téléphone, dans un module, ces quatre onglets remplacent la barre du bas (la flèche de retour reste en haut). Une étoile permet de choisir l'onglet sur lequel un module s'ouvre ; la même étoile existe sur les onglets des fiches et sur ceux de l'Accueil.
 
-Un module regroupe un univers de tâches cohérent (par exemple, les achats). On ne découpe pas à l'excès : en dessous de 3 outils de terrain, le module est trop petit.
+Un module = un monde complet : tout ce qui sert le même métier, la même personne ou le même lieu (par exemple, la salle et l'encaissement). On ne multiplie pas les modules : deux modules du même monde n'en font qu'un. En dessous de 3 outils de terrain, le module est trop petit ; au-delà de 5, deux outils proches fusionnent (par exemple, écran d'affichage et affiche papier).
+
+Pour le restaurant, 7 mondes : Salle & encaissement, Cuisine & hygiène, Menu & commandes clients, Achats & stocks, Équipe & accès, Clients & fidélité, Finance. La carte visuelle est dans `carte.html`.
 
 ## 3. Les fiches
 
