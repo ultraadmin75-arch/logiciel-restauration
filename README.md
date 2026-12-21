@@ -31,10 +31,11 @@ Les données restent dans le navigateur de chacun. Le bouton « Réinitialiser �
 | [docs/chassis.md](docs/chassis.md) | Les règles communes à tous les logiciels : châssis, gabarit des modules, accès, caisse, chaîne de données |
 | [docs/architecture-restaurant.md](docs/architecture-restaurant.md) | L'inventaire complet du logiciel restaurant : 15 familles, 76 blocs, inspirés de plus de 40 éditeurs |
 | [docs/decisions.md](docs/decisions.md) | Les décisions prises et les questions encore ouvertes |
+| [docs/retours/](docs/retours/) | Chaque retour reçu, découpé en liste de contrôle : une ligne par demande, cochée une fois faite et testée |
 
 ## Faire un retour
 
-Ouvrez une **issue** (onglet *Issues*, puis *New issue*, modèle « Retour sur le prototype ») : **une remarque par issue**, avec l'écran concerné et une capture si possible. Chaque issue est ensuite reprise, corrigée dans le prototype, puis fermée.
+Ouvrez une **issue** (onglet *Issues*, puis *New issue*, modèle « Retour sur le prototype ») : **une remarque par issue**, avec l'écran concerné et une capture si possible. Chaque retour est d'abord découpé en liste de contrôle dans `docs/retours/` (une ligne par demande), puis chaque ligne est faite, testée et cochée. Un retour n'est terminé que quand toutes ses lignes sont cochées.
 
 ## Organisation du dépôt
 
