@@ -17,7 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit}input,select,textarea{fo
 button{cursor:pointer}:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
 pre,.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9.5em;white-space:normal;color:var(--mut);overflow-wrap:anywhere}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -32,8 +32,10 @@ pre,.scroll{overflow-x:auto}
 .rail button.on{background:var(--ink);color:var(--bg)}
 .main{padding:20px clamp(14px,3vw,32px) 100px;max-width:1240px;width:100%}
 @media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.rail{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:6px;background:var(--bg);border:0;border-top:1px solid var(--line);z-index:20}.rail button{flex-direction:column;gap:2px;font-size:12px;padding:6px 10px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;container-type:inline-size}
+@container (max-width:560px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:2px 0!important;padding-inline-start:9.5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9.5em;color:var(--mut);overflow-wrap:anywhere}.stack td:empty{display:none}}
+.tw{overflow-x:auto;max-width:100%}input[type=file]{max-width:100%;font-size:14px;min-height:0}label.sm{display:inline-grid;gap:4px;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.row>*{flex-shrink:0;max-width:100%}.row>input,.row>select,.row>span:only-child{flex-shrink:1}label[style*="display:flex"]{flex-wrap:wrap}
 .mut{color:var(--mut)}.sm{font-size:13px}p{margin:.4em 0}
 .btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:9px 14px;min-height:42px;font-weight:600}
 .btn.p{background:var(--pk);color:#fff}.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{min-height:34px;padding:5px 10px;font-size:13px}
@@ -52,7 +54,7 @@ button.chip{min-height:34px}
 table.t{width:100%;border-collapse:collapse}table.t th{text-align:start;font-size:12px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 table.t tr.cl{cursor:pointer}table.t tr.cl:hover td{background:var(--soft)}.num{text-align:end;white-space:nowrap}
 .bars{display:grid;gap:6px}.bar{display:grid;grid-template-columns:minmax(80px,170px) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}.bar i{display:block;height:12px;border-radius:4px;background:var(--ink)}.bar i.pk{background:var(--pk)}.bar i.mu{background:var(--line)}
-.cols{display:flex;align-items:flex-end;gap:3px;height:150px;position:relative;padding-bottom:18px}.col{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%;position:relative}.col i{flex:1;display:block;border-radius:2px 2px 0 0;background:var(--ink)}.col i.b{background:var(--line)}.col i.pk{background:var(--pk)}.col span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--mut)}
+.cols{display:flex;align-items:flex-end;gap:3px;height:150px;position:relative;padding-bottom:18px}.col{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%;position:relative}.col i{flex:1;display:block;border-radius:2px 2px 0 0;background:var(--ink)}.col i.b{background:var(--line)}.col i.pk{background:var(--pk)}.col span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;color:var(--mut)}
 .seuil{position:absolute;left:0;right:0;border-top:2px dashed var(--pk)}
 .lg{display:flex;gap:12px;font-size:12px;color:var(--mut);flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;align-items:start}.wgrid .card{margin:0}
@@ -815,10 +817,12 @@ const C={
  devN:(v,id)=>{S.devices.find(d=>d.id===id).nom=v}};
 
 /* ================= rendu ================= */
+function wrapTables(){document.querySelectorAll('#app table, #modal table').forEach(t=>{if(t.closest('.scroll,.tw'))return;const w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)})}
 function render(){const u=S.ui;
  $('#demo').innerHTML=`<b>Le Comptoir</b><span>Prototype · données d’exemple</span><span class=sp></span><label>Voir comme <select data-c=sim aria-label="Appareil simulé"><option value=admin ${u.mode==='admin'?'selected':''}>Patron, espace admin</option>${S.devices.map(d=>`<option value=${d.id} ${u.mode!=='admin'&&u.device===d.id?'selected':''}>${esc(d.nom)}</option>`).join('')}</select></label><button data-a=reset>Réinitialiser</button>`;
  $('#app').innerHTML=u.mode==='admin'?`<div class=shell><nav class=rail aria-label="Navigation principale">${[['home','Accueil'],['modules','Modules'],['fiches','Fiches'],['compte','Compte']].map(([k,l])=>`<button class="${u.tab===k?'on':''}" data-a=nav data-x=${k}>${ic(k)}<span>${l}</span></button>`).join('')}</nav><main class=main>${({home:vHome,modules:vModules,fiches:vFiches,compte:vCompte})[u.tab]()}</main></div>`:vDevice();
  $('#modal').innerHTML=M?`<div class=ov><div class="md ${M===mPlat?'w':''}" role=dialog aria-modal=true>${M()}</div></div>`:'';
+ wrapTables();
  if(MS.foc){const [i,x]=MS.foc.split('|');const el=document.querySelector(`[data-i="${i}"]`);if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}MS.foc=null}}
 document.addEventListener('click',e=>{lastAct=Date.now();if(e.target.classList?.contains('ov')){A.closeM();render();return}const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();const r=f(el.dataset.x,el);if(r!==1)render()}});
 document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(!el||!C[el.dataset.c])return;const v=el.type==='checkbox'?el.checked:el.value;if(C[el.dataset.c](v,el.dataset.x,el)!=='norender')render()});

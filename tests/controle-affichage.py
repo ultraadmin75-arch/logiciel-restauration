@@ -1,0 +1,91 @@
+import asyncio, json, sys
+from playwright.async_api import async_playwright
+import pathlib
+FILE=pathlib.Path(__file__).resolve().parent.parent.joinpath('index.html').as_uri()
+CHECK = r"""
+() => {
+ const out=[]; const vw=document.documentElement.clientWidth;
+ const vis=e=>{const r=e.getBoundingClientRect();const cs=getComputedStyle(e);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'};
+ const name=e=>{let s=e.tagName.toLowerCase();if(e.className&&typeof e.className==='string')s+='.'+e.className.trim().split(/\s+/).join('.');const t=(e.textContent||'').trim().replace(/\s+/g,' ').slice(0,40);return s+' «'+t+'»'};
+ if(document.documentElement.scrollWidth>vw+1) out.push('PAGE plus large que l’écran : '+document.documentElement.scrollWidth+' > '+vw);
+ const scrollers=e=>{let p=e.parentElement;while(p&&p!==document.body){const o=getComputedStyle(p).overflowX;if(o==='auto'||o==='scroll'||o==='hidden'||o==='clip')return p;p=p.parentElement}return null};
+ for(const e of document.querySelectorAll('#app *, #modal *, #demo *')){
+  if(!vis(e))continue;const cs=getComputedStyle(e);
+  // texte qui déborde de sa propre boîte
+  if(['visible'].includes(cs.overflowX)&&e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&!['TABLE','TBODY','THEAD','TR','svg','path','rect','circle','SELECT'].includes(e.tagName)&&(e.children.length===0||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))&&!e.closest('.scroll')) out.push('DÉBORDE '+name(e)+' '+e.scrollWidth+'>'+e.clientWidth);
+  // élément qui sort de l'écran sans zone de défilement
+  const r=e.getBoundingClientRect();if((r.right>vw+1||r.left<-1)&&!scrollers(e)&&!e.closest('.cols')) out.push('HORS ÉCRAN '+name(e)+' right='+Math.round(r.right));
+ }
+ // frères qui se superposent dans les conteneurs flex et grid
+ for(const c of document.querySelectorAll('#app *, #modal *, #demo')){const cs=getComputedStyle(c);if(!/flex|grid/.test(cs.display)||c.classList.contains('cols')||c.classList.contains('col'))continue;
+  const ch=[...c.children].filter(x=>vis(x)&&!['absolute','fixed'].includes(getComputedStyle(x).position));
+  for(let i=0;i<ch.length;i++)for(let j=i+1;j<ch.length;j++){const a=ch[i].getBoundingClientRect(),b=ch[j].getBoundingClientRect();const ox=Math.min(a.right,b.right)-Math.max(a.left,b.left),oy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(ox>2&&oy>2)out.push('SUPERPOSÉS '+name(ch[i])+' / '+name(ch[j]))}}
+ return [...new Set(out)];
+}"""
+async def run(pg,label,acts):
+    for a in acts:
+        try:
+            if a[0]=='c': await pg.click(a[1],timeout=1500)
+            elif a[0]=='s': await pg.select_option(a[1],a[2],timeout=1500)
+            elif a[0]=='p':
+                for k in a[1]: await pg.click(f'[data-a=pk][data-x="{k}"]',timeout=1500)
+        except Exception as ex:
+            return [f'(étape impossible : {a})']
+    await pg.wait_for_timeout(120)
+    return await pg.evaluate(CHECK)
+async def main():
+    res={}
+    async with async_playwright() as p:
+        b=await p.chromium.launch()
+        pg0=await b.new_page();await pg0.goto(FILE);await pg0.wait_for_timeout(500)
+        # liste des écrans à visiter
+        S=[]
+        for t in ['home','modules','fiches','compte']: S.append((f'admin/{t}',[('c',f'[data-a=nav][data-x={t}]')]))
+        mods=['caisse','cuisine','carte','achats','equipe']
+        S.append(('module resa (à découvrir)',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=resa]')]))
+        for m in mods:
+            for mt in ['dash','interfaces','fiches','reglages']:
+                S.append((f'module {m}/{mt}',[('c','[data-a=nav][data-x=modules]'),('c',f'[data-a=mod][data-x={m}]'),('c',f'[data-a=mt][data-x={mt}]')]))
+        # outils
+        tools=['caisse.pos1','caisse.ti1','caisse.tk1','cuisine.kds1i','cuisine.pe1','cuisine.ft1','carte.edit1','carte.board1','carte.poster1','achats.ur1','achats.ig1','achats.li1','achats.inv1','achats.de1','equipe.st1','equipe.dr1','equipe.ap1','equipe.jo1']
+        for t in tools: S.append((f'outil {t}',[('c','[data-a=nav][data-x=modules]'),('c',f'[data-a=mod][data-x={t.split(".")[0]}]'),('c','[data-a=mt][data-x=interfaces]'),('c',f'.tool[data-x="{t}"]')]))
+        # fiches : chaque type, chaque onglet
+        for ft,tabs in [('ing',['base','all','carte','achats','cuisine','hygiene','livraison']),('plat',['base','all','carte','caisse','cuisine','achats','ligne','livraison','fidelite','vitrine']),('menu',['base','all','carte','caisse','achats','ligne']),('fsr',['base','all','achats','finance']),('dep',['base','all','achats','finance']),('fourn',['base','all','achats','hygiene'])]:
+            for tb in tabs: S.append((f'fiche {ft}/{tb}',[('c','[data-a=nav][data-x=fiches]'),('c',f'[data-a=ft][data-x={ft}]'),('c','tr.cl[data-a=fiche]'),('c',f'[data-a=ftab][data-x={tb}]')]))
+        # modales
+        S+= [('modale déléguer',[('c','[data-a=nav][data-x=home]'),('c','[data-a=deleg]'),('c','[data-a=dgTo][data-x=dash]')]),
+             ('modale plus tard',[('c','[data-a=nav][data-x=home]'),('c','[data-a=tst][data-x$="|plus"]')]),
+             ('modale caractéristique',[('c','[data-a=nav][data-x=fiches]'),('c','tr.cl[data-a=fiche]'),('c','[data-a=caracNew]')]),
+             ('modale ajouter interface',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=carte]'),('c','[data-a=mt][data-x=interfaces]'),('c','[data-a=ifCopy]')]),
+             ('modale nouvelle famille',[('c','[data-a=nav][data-x=fiches]'),('c','[data-a=famNew]')]),
+             ('modale nouveau type',[('c','[data-a=nav][data-x=fiches]'),('c','[data-a=typeNew]')]),
+             ('modale paramétrage',[('c','[data-a=nav][data-x=fiches]'),('c','[data-a=ftParam]')]),
+             ('modale réclamation',[('c','[data-a=nav][data-x=home]'),('c','[data-a=reclMail]')]),
+             ('modale encaisser',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=caisse]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="caisse.pos1"]'),('c','[data-a=posAdd]'),('c','[data-a=posPay]')]),
+             ('modale clôture',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=caisse]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="caisse.ti1"]'),('c','[data-a=drClose]')]),
+             ('modale il n’y en a plus',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=cuisine]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="cuisine.kds1i"]'),('c','[data-a=kdsMiss]')]),
+             ('modale écran plein',[('c','[data-a=nav][data-x=modules]'),('c','[data-a=mod][data-x=carte]'),('c','[data-a=mt][data-x=interfaces]'),('c','.tool[data-x="carte.board1"]'),('c','[data-a=boardBig]')]),
+             ('home onglet déléguées',[('c','[data-a=nav][data-x=home]'),('c','[data-a=ht][data-x=deleg]')]),
+             ('home onglet en cours',[('c','[data-a=nav][data-x=home]'),('c','[data-a=ht][data-x=cours]')]),
+            ]
+        # postes
+        for dv,u,pn,mod in [('caisse1','boubou','2222',None),('caisse1','karim','0000',None),('kds1','mehdi','3333',None),('tab1','hugo','5555','achats'),('tab1','sofia','1234','achats'),('salle1',None,None,None),('caisse2',None,None,None)]:
+            acts=[('s','[data-c=sim]',dv)]
+            if mod: acts.append(('c',f'[data-a=dmod][data-x={mod}]'))
+            S.append((f'poste {dv} connexion',list(acts)))
+            if u:
+                acts+= [('c',f'[data-a=uPick][data-x={u}]'),('p',pn)]
+                S.append((f'poste {dv} {u}',list(acts)))
+        S.append(('poste tab1 choix module',[('s','[data-c=sim]','tab1')]))
+        S.append(('poste tab1 hugo fiches',[('s','[data-c=sim]','tab1'),('c','[data-a=dmod][data-x=achats]'),('c','[data-a=uPick][data-x=hugo]'),('p','5555'),('c','[data-a=devFiches]'),('c','tr.cl[data-a=fiche]')]))
+        for w in [360,768,1280]:
+            for label,acts in S:
+                pg=await b.new_page(viewport={'width':w,'height':900})
+                await pg.goto(FILE);await pg.wait_for_timeout(250)
+                r=await run(pg,label,acts)
+                if r: res[f'{w}px · {label}']=r
+                await pg.close()
+        await b.close()
+    print(json.dumps(res,ensure_ascii=False,indent=1))
+    print('ÉCRANS CONTRÔLÉS',len(S)*3,'· AVEC PROBLÈME',len(res),file=sys.stderr)
+asyncio.run(main())
