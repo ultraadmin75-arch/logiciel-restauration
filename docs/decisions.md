@@ -14,6 +14,11 @@
 | Achats | 5 outils : liste urgente d'appoint, intégration achat, liste complète, inventaire et comptage, dernière liste créée |
 | Pertes | Saisies là où elles arrivent (cuisine, réserve), réunies dans le tableau de bord |
 | Marché | International ; la France est un pack pays parmi d'autres |
+| Ordre des onglets | Tableau de bord, Interfaces, Base de données, Réglages (au bout) ; étoile pour l'onglet d'ouverture |
+| Alertes | Déléguer à une personne, au tableau de bord du module, ou gérer soi-même ; note ; statuts En cours, Plus tard (avec délai), Fait ; envoi automatique par type |
+| Ajouter | « + Ajouter une interface » (copie renommée) et « + ajouter » au bout des lignes de la base de données |
+| Fiches | Onglets Infos de base, Toutes les infos, puis un onglet par module ; accès limité à son module pour un employé |
+| Caractéristiques | Ajoutées par le client, sur un ou plusieurs modules (ex. degré d'alcool) ; suggestions par l'IA selon la famille |
 
 ## À trancher
 

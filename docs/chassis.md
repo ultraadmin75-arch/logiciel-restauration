@@ -17,10 +17,12 @@ Quatre entrées, toujours les mêmes :
 
 Chaque module s'ouvre sur les mêmes quatre onglets :
 
-1. **Tableau de bord** : le regard d'analyse. Le patron choisit ce qui remonte sur l'Accueil et qui peut le voir (patron seul, patron et managers, toute l'équipe).
-2. **Interfaces** : les outils de terrain, de 3 à 5 par module, présentés comme de gros boutons. C'est l'onglet utilisé tous les jours.
-3. **Réglages** : fiche descriptive, utilisateurs qui ont accès au module, appareils sur lesquels tourne chaque outil, notice partageable, réglages internes avec « revenir au défaut ».
-4. **Base de données** : la bibliothèque des fiches du module (création, familles et sous-familles, import, paramétrage des champs utiles, vue d'ensemble, récupération des infos). Elle se travaille surtout au démarrage, puis de temps en temps.
+1. **Tableau de bord** : le regard d'analyse, et les consignes reçues du patron. Le patron choisit ce qui remonte sur l'Accueil et qui peut le voir (patron seul, patron et managers, toute l'équipe).
+2. **Interfaces** : les outils de terrain, de 3 à 5 par module, présentés comme de gros boutons. C'est l'onglet utilisé tous les jours. En bout de ligne, « + Ajouter une interface » copie et renomme une interface existante (utile aux grosses structures : plusieurs caisses, plusieurs écrans).
+3. **Base de données** : la bibliothèque des fiches du module. De haut en bas : la ligne des familles (avec « + ajouter » au bout), puis la ligne Rechercher, Créer une fiche, Paramétrage, Importer, puis la liste. Elle se travaille surtout au démarrage, puis de temps en temps.
+4. **Réglages**, au bout à droite : fiche descriptive, utilisateurs, appareils de chaque outil, envois automatiques d'alertes, notice partageable, réglages internes avec « revenir au défaut ».
+
+Une étoile permet de choisir l'onglet sur lequel un module s'ouvre (et, de la même façon, l'onglet sur lequel s'ouvrent les fiches).
 
 Un module regroupe un univers de tâches cohérent (par exemple, les achats). On ne découpe pas à l'excès : en dessous de 3 outils de terrain, le module est trop petit.
 
@@ -28,7 +30,10 @@ Un module regroupe un univers de tâches cohérent (par exemple, les achats). On
 
 - Une seule base pour tous les modules. La fiche ingrédient sert à la carte, aux achats, à la cuisine, à l'hygiène, à la livraison.
 - Chaque fiche affiche **où elle est utilisée** (les plats et les menus qui contiennent cet ingrédient) et **quels modules peuvent l'exploiter**, y compris ceux que le client n'a pas encore pris.
-- Le client peut créer ses propres types de fiches (par exemple « dépenses exceptionnelles »), avec ses familles et ses champs.
+- **Une fiche est découpée en onglets** : Infos de base (nom, famille, unité : ce qui est commun), Toutes les infos, puis un onglet par module qui utilise la fiche (Carte & menus, Achats & stocks, Écran cuisine…, y compris les modules à découvrir). Chaque onglet ne montre que ce qui sert au module ; un doublon entre deux modules n'est pas un problème. On pense module par module, comme des Lego, au lieu d'inventer une fiche géante.
+- **Accès limité** : un employé sans grade ne voit que les Infos de base et l'onglet de son module, et peut y faire ses modifications.
+- **Ajouter une caractéristique**, en bas de chaque onglet : nom, type (texte, nombre, oui/non) et onglets où elle apparaît, éventuellement plusieurs modules. Exemple : le degré d'alcool, que le client ajoute lui-même s'il vend de l'alcool, sans qu'on l'impose par défaut. L'IA propose les caractéristiques utiles selon la famille.
+- Le client peut créer ses propres types de fiches (par exemple « dépenses exceptionnelles ») et ses familles (« + ajouter » au bout de chaque ligne).
 - Prix d'achat enregistré hors taxe, avec son taux de TVA.
 
 ## 4. Les accès
@@ -43,13 +48,23 @@ Un module regroupe un univers de tâches cohérent (par exemple, les achats). On
 - **Journal des connexions** : qui, quel appareil, quelle heure. Il servira plus tard au pointage et au rendement.
 - **Verrouillage automatique** d'un poste après un temps d'inactivité réglable.
 
-## 5. La caisse
+## 5. Les alertes et la délégation
+
+Sur l'Accueil, le bloc « À faire » a cinq onglets : **À faire maintenant, Déléguées, En cours, Plus tard, Fait**. Pour chaque alerte, le patron peut :
+
+1. **Déléguer à une personne**, choisie parmi les utilisateurs du module concerné ;
+2. **Envoyer au tableau de bord du module** ;
+3. **Gérer lui-même**.
+
+Dans les deux premiers cas, il peut ajouter une **note (consigne)**. L'employé voit l'alerte en arrivant sur son poste, et répond **En cours, Plus tard ou Fait** ; sa réponse s'affiche chez le patron. « Plus tard » demande un délai : une fois dépassé, l'alerte revient dans « À faire maintenant ». En cochant « envoyer automatiquement », toutes les prochaines alertes du même type partent directement au même destinataire (réglable dans les Réglages du module).
+
+## 6. La caisse
 
 - **Ouverture** : la personne qui prend la caisse compte le fond, qui est enregistré à son nom.
 - **Clôture** : on compte les espèces ; l'écart (espèces comptées − fond − espèces encaissées) est attribué à la personne qui tenait la caisse.
 - Avec un code commun, l'écart ne peut pas être attribué à une personne : le logiciel le signale.
 
-## 6. La chaîne de données (saisir partout, analyser au même endroit)
+## 7. La chaîne de données (saisir partout, analyser au même endroit)
 
 1. **Entrée** : facture lue, courses validées ou livraison contrôlée ; le stock augmente et le prix d'achat se met à jour.
 2. **Coût** : le prix d'achat recalcule le coût de chaque plat et menu.
@@ -63,10 +78,10 @@ Chaque saisie se fait là où le geste a lieu (le cuisinier met un produit à z�
 
 **L'analyse s'adapte à la taille.** Un grand établissement fait des inventaires complets ; un petit compte ses produits clés et obtient quand même une alerte fiable. Le logiciel indique le niveau de précision de chaque chiffre.
 
-## 7. Réglages par défaut
+## 8. Réglages par défaut
 
 Tout a un défaut prévu pour la niche. Le patron le change pour l'établissement ou pour un appareil, et peut toujours revenir au défaut.
 
-## 8. Packs pays
+## 9. Packs pays
 
 Ce qui dépend du pays (TVA, caisse certifiée, titres-restaurant, facture électronique, droit du travail, pourboires, mentions obligatoires) est isolé dans un pack pays. Le produit vise l'international ; la France est le premier pack.
