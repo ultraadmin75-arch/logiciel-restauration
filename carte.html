@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carte du logiciel restaurant</title>
+<meta name="claude:search" content="Carte visuelle d’un logiciel de restaurant : l’écran et le parcours de connexion, les modules actuels, une proposition de regroupement en sept mondes, la bibliothèque des fiches et leurs connexions avec les interfaces. On clique sur une fiche pour voir ses onglets par monde et les écrans qui l’utilisent. Ressemble à un plan d’architecture produit ou à une infographie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef3f0);--mute:light-dark(#5b6168,#9aa7a0);--line:light-dark(#e3e6e8,#1f3229);--card:light-dark(#f6f8f7,#0d1f16);--sig:#00a862;--mist:light-dark(#eafaf2,#0f2a1d);
+--salle:#2563eb;--cuisine:#ea580c;--menu:#db2777;--clients:#7c3aed;--achats:#00a862;--equipe:#0891b2;--finance:#64748b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:18px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:56px 0;border-top:1px solid var(--line)}
+.lead{font-size:17px;color:var(--mute);max-width:70ch;margin:12px 0 28px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--bg);padding:48px 0 40px}
+.top .lead{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.big{display:inline-block;background:var(--sig);color:#fff;padding:0 .25em;border-radius:6px}
+.merge{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px}
+.mg{display:flex;flex-direction:column;gap:6px}
+.old{background:color-mix(in srgb,var(--bg) 12%,var(--ink));color:var(--bg);border-radius:8px;padding:7px 10px;font-size:13.5px}
+.old.new{border:1px dashed color-mix(in srgb,var(--bg) 40%,var(--ink));background:none}
+.plus{text-align:center;font-size:13px;opacity:.6;line-height:1}
+.arr{margin-top:auto!important;text-align:center;font-size:20px;opacity:.7;line-height:1;margin:2px 0}
+.wd{border-radius:10px;padding:12px;color:#fff;font:700 17px/1.15 "Space Grotesk",sans-serif;min-height:64px;display:flex;align-items:end}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;gap:6px;white-space:nowrap;padding-block:8px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px}
+.nav a:hover,.nav a:focus-visible{background:var(--mist)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<header class="top"><div class="w">
+<h1>11 modules deviennent <span class="big">7 mondes</span></h1>
+<p class="lead">Chaque monde couvre tout un univers du restaurant : on achète un monde, on a tout ce qui va avec. Même châssis, mêmes 4 onglets, une seule bibliothèque de fiches derrière.</p>
+<div class="merge" id="merge"></div>
+</div></header>
+<nav class="nav"><div class="w scroll">
+<a href="#ecran">L’application</a><a href="#auj">Les modules aujourd’hui</a><a href="#mondes">Les 7 mondes</a><a href="#fiches">Bibliothèque des fiches</a><a href="#liens">Fiches et interfaces</a><a href="#questions">À trancher</a>
+</div></nav>
+
+<style>
+.g3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr);gap:28px;align-items:start}
+@media(max-width:820px){.g3{grid-template-columns:minmax(0,1fr)}}
+.desk{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:120px minmax(0,1fr);min-height:330px;background:var(--bg)}
+.rail{background:var(--card);border-right:1px solid var(--line);padding:12px 8px;display:flex;flex-direction:column;gap:4px}
+.rail b{font:700 14px "Space Grotesk",sans-serif;padding:4px 8px 10px}
+.ri{font-size:13.5px;padding:8px;border-radius:8px}.ri.on{background:var(--mist);font-weight:600}
+.mainm{padding:14px 16px}
+.mh{display:flex;align-items:center;gap:8px;font:700 18px "Space Grotesk",sans-serif}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.tb{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tb span{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+.tb .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tool{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px;font-weight:600;min-height:62px}
+.tool small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.call{display:flex;gap:10px;margin:10px 0;font-size:14.5px}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--sig);color:#fff;font:700 13px/24px "Space Grotesk",sans-serif;text-align:center}
+.phone{width:200px;margin:0 auto;border:8px solid var(--ink);border-radius:28px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;min-height:360px}
+.ph{padding:12px;font:700 15px "Space Grotesk",sans-serif;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.pc{flex:1;padding:10px;display:flex;flex-direction:column;gap:6px}
+.pc div{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12.5px;font-weight:600}
+.pn{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);font-size:10.5px;text-align:center}
+.pn span{padding:8px 2px}.pn .on{color:var(--sig);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:20px}
+.st{flex:1 1 140px;border-radius:12px;padding:14px;background:var(--card);border:1px solid var(--line)}
+.st b{display:block;font:700 15px "Space Grotesk",sans-serif;margin-bottom:4px}.st span{font-size:13.5px;color:var(--mute)}
+.ar{flex:none;align-self:center;font-size:20px;color:var(--mute)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;flex:2 1 260px}
+.st.acc{background:var(--mist);border-color:var(--sig)}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin-top:20px;border-radius:12px;overflow:hidden}
+.ch{padding:16px;color:#fff;position:relative}.ch b{display:block;font:700 16px "Space Grotesk",sans-serif}.ch span{font-size:13.5px;opacity:.9}
+</style>
+<section id="ecran"><div class="w">
+<h2>Un seul écran, le même pour tous les mondes</h2>
+<p class="lead">Quatre entrées fixes à gauche, quatre onglets identiques dans chaque monde, trois à cinq outils de terrain. Sur téléphone, la barre du bas devient les onglets du monde ouvert.</p>
+<div class="g3">
+<div>
+<div class="desk">
+<div class="rail"><b>Resto</b><div class="ri">Accueil</div><div class="ri on">Modules</div><div class="ri">Fiches</div><div class="ri">Compte</div></div>
+<div class="mainm">
+<div class="mh"><span class="dot" style="background:var(--achats)"></span>Achats &amp; stocks</div>
+<div class="tb"><span>Tableau de bord</span><span class="on">Interfaces</span><span>Base de données</span><span>Réglages</span></div>
+<div class="tools"><div class="tool">Liste urgente<small>sous le seuil aujourd’hui et demain</small></div><div class="tool">Liste complète<small>par jour et moment</small></div><div class="tool">Intégration achat<small>réception, colis, prix</small></div><div class="tool">Inventaire<small>comptage, mise à zéro</small></div><div class="tool">Listes créées<small>une carte par fournisseur</small></div></div>
+</div></div>
+<div class="call"><span class="num">1</span><span><b>Accueil</b> : les alertes de tous les mondes, déléguées à une personne, avec un statut. C’est le pilotage 360.</span></div>
+<div class="call"><span class="num">2</span><span><b>Les 4 onglets</b> sont les mêmes partout : on apprend un monde, on les connaît tous. L’étoile garde l’onglet préféré.</span></div>
+<div class="call"><span class="num">3</span><span><b>Fiches</b> : une seule bibliothèque pour toute l’application. <b>Compte</b> : abonnement, mise en place, établissement.</span></div>
+</div>
+<div>
+<div class="phone"><div class="ph"><span class="dot" style="background:var(--achats)"></span>Achats &amp; stocks</div>
+<div class="pc"><div>Liste urgente</div><div>Liste complète</div><div>Intégration achat</div><div>Inventaire</div><div>Listes créées</div></div>
+<div class="pn"><span>Tableau</span><span class="on">Interfaces</span><span>Base</span><span>Réglages</span></div></div>
+<p style="text-align:center;font-size:13.5px;color:var(--mute)">Sur téléphone, dans un monde</p>
+</div>
+</div>
+
+<h3 style="margin-top:36px">Se connecter sur un poste</h3>
+<div class="flow">
+<div class="st"><b>1. Le poste</b><span>Caisse 1, tablette cuisine, borne… Il n’affiche que ses mondes.</span></div><div class="ar">→</div>
+<div class="st"><b>2. L’icône du monde</b><span>Salle, Cuisine, Achats…</span></div><div class="ar">→</div>
+<div class="st"><b>3. Le prénom</b><span>Seules les personnes autorisées sur ce poste, ou un code commun « Serveur ».</span></div><div class="ar">→</div>
+<div class="st"><b>4. Le code</b><span>4 chiffres.</span></div><div class="ar">→</div>
+<div class="split"><div class="st acc"><b>Patron ou manager</b><span>Les 4 onglets du monde, depuis n’importe quel poste.</span></div><div class="st"><b>Employé</b><span>Seulement ses outils de terrain. La caisse s’ouvre et se ferme à son nom.</span></div></div>
+</div>
+
+<h3 style="margin-top:36px">Le chemin d’une donnée</h3>
+<div class="chain">
+<div class="ch" style="background:#0b0b10"><b>Fiches</b><span>Ingrédient, plat, client… saisis une fois</span></div>
+<div class="ch" style="background:#174d33"><b>Interfaces</b><span>La caisse, la cuisine, les achats s’en servent</span></div>
+<div class="ch" style="background:#0f7a4a"><b>Tableaux de bord</b><span>Marge, écarts, pertes, ventes par monde</span></div>
+<div class="ch" style="background:var(--sig)"><b>Accueil</b><span>Alertes croisées, déléguées, suivies</span></div>
+</div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.mc.off{background:var(--card);border-style:dashed}
+.mc h3{font-size:16.5px;display:flex;gap:8px;align-items:center}
+.tag{font:600 11.5px Inter;padding:2px 8px;border-radius:99px;background:var(--mist);color:var(--ink);margin-left:auto;white-space:nowrap}
+.off .tag{background:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 8px}
+.chip{font-size:12.5px;padding:3px 8px;border-radius:6px;border:1px solid var(--line)}
+.goes{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;margin-bottom:16px;color:var(--mute)}
+</style>
+<section id="auj"><div class="w">
+<h2>Les modules aujourd’hui : 5 construits, 6 à découvrir</h2>
+<p class="lead">Chaque carte montre les outils de terrain et le monde où le module irait dans la proposition (pastille de couleur).</p>
+<div class="legend"><span><b style="color:var(--ink)">Trait plein</b> : construit dans la démo</span><span><b style="color:var(--ink)">Pointillés</b> : décrit, pas encore construit</span></div>
+<div class="cards" id="auj-cards"></div>
+</div></section>
+
+<style>
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.wc{border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.wh{padding:16px;color:#fff}.wh h3{font-size:21px}.wh p{margin:6px 0 0;font-size:13.5px;opacity:.92}
+.wb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.lab{font-size:12.5px;font-weight:600;color:var(--mute)}
+.tl{display:grid;gap:5px}.tl div{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500}
+.tl i{flex:none;width:20px;height:20px;border-radius:6px;font:700 11px/20px "Space Grotesk",sans-serif;text-align:center;font-style:normal;color:#fff}
+.fi{display:flex;flex-wrap:wrap;gap:5px}
+.fb{font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.kpi{font-size:13.5px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+</style>
+<section id="mondes" style="background:var(--card)"><div class="w">
+<h2>La proposition : un module = un monde complet</h2>
+<p class="lead">Ce qui sert le même métier, la même personne ou le même lieu est réuni. Chaque monde garde 3 à 5 outils de terrain ; ce qui dépasse devient une fonction d’un outil existant.</p>
+<div class="worlds" id="worlds"></div>
+</div></section>
+
+<style>
+.lib{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.lib{grid-template-columns:minmax(0,1fr)}}
+.stack{display:flex;flex-direction:column;gap:6px}
+.fbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:600 15px Inter;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;cursor:pointer}
+.fbtn:hover{border-color:var(--ink)}.fbtn:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.fbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fbtn small{margin-left:auto;font-weight:500;font-size:12.5px;opacity:.7}
+.ico{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sig);color:#fff;font:700 13px/28px "Space Grotesk",sans-serif;text-align:center}
+.sheet{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sh{padding:16px 18px;background:var(--ink);color:var(--bg)}.sh h3{font-size:22px}.sh p{margin:4px 0 0;font-size:14px;opacity:.8}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:16px}
+.tab{border-radius:10px;border:1px solid var(--line);border-top:5px solid var(--c);padding:12px;background:var(--bg)}
+.tab h4{margin:0 0 6px;font:700 14.5px "Space Grotesk",sans-serif;display:flex;gap:6px;align-items:center}
+.tab ul{margin:0;padding-left:18px;font-size:13.5px}
+.uses{padding:0 16px 16px;font-size:14px}
+.uses b{display:block;margin-bottom:6px}
+</style>
+<section id="fiches"><div class="w">
+<h2>La bibliothèque des fiches : toutes empilées, un onglet par monde</h2>
+<p class="lead">Une fiche est créée une seule fois. Chaque monde qui s’en sert lui ajoute son onglet, avec ses propres caractéristiques. Un monde non souscrit n’affiche pas son onglet. Cliquez sur une fiche.</p>
+<div class="lib">
+<div class="stack" id="stack" role="tablist" aria-label="Types de fiches"></div>
+<div class="sheet" id="sheet" aria-live="polite"></div>
+</div>
+<p style="font-size:14px;color:var(--mute);margin-top:16px">Les <b>caractéristiques</b> (par exemple « à emporter », « bio », « fait maison ») s’ajoutent sur n’importe quelle fiche et peuvent agir sur plusieurs mondes à la fois, jusqu’au taux de TVA.</p>
+</div></section>
+
+<style>
+.mx{border-collapse:separate;border-spacing:0;font-size:13.5px;width:100%;min-width:640px}
+.mx th,.mx td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx thead th{font-weight:600;vertical-align:bottom}
+.mx thead button{font:600 12.5px Inter;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 6px;cursor:pointer;min-height:44px;width:100%}
+.mx thead button.on{background:var(--ink);color:var(--bg)}
+.mx .grp td{background:var(--card);font:700 13.5px "Space Grotesk",sans-serif;text-align:left;padding-top:10px}
+.pt{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);vertical-align:middle}
+.mx tr.dim td{opacity:.25}.mx td.hl{background:var(--mist)}
+</style>
+<section id="liens" style="background:var(--card)"><div class="w">
+<h2>Qui utilise quelle fiche</h2>
+<p class="lead">Chaque ligne est un écran de terrain, chaque colonne un type de fiche. Cliquez sur une fiche en haut pour voir tous les écrans qu’elle alimente.</p>
+<div class="scroll"><table class="mx" id="mx"></table></div>
+</div></section>
+
+<style>
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;counter-reset:q}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.q b{display:block;font:700 16px "Space Grotesk",sans-serif;margin-bottom:6px}
+.q span{font-size:14px;color:var(--mute)}
+foot{display:block}
+</style>
+<section id="questions"><div class="w">
+<h2>À trancher avant de développer</h2>
+<p class="lead">Ces points changent la forme des mondes ou l’offre commerciale.</p>
+<div class="qs" id="qs"></div>
+<p style="font-size:13px;color:var(--mute);margin-top:28px">État au 21 décembre 2026, d’après la démo en ligne et les retours de l’associé. Les noms des outils marqués « nouveau » ne sont pas encore dans la démo.</p>
+</div></section>
+
+<script>
+{
+const W={salle:{n:'Salle & encaissement',c:'var(--salle)'},cuisine:{n:'Cuisine & hygiène',c:'var(--cuisine)'},menu:{n:'Menu & commandes clients',c:'var(--menu)'},clients:{n:'Clients & fidélité',c:'var(--clients)'},achats:{n:'Achats & stocks',c:'var(--achats)'},equipe:{n:'Équipe & accès',c:'var(--equipe)'},finance:{n:'Finance',c:'var(--finance)'}};
+const F={ing:['Ingrédient','In'],fourn:['Fourniture','Fo'],plat:['Plat','Pl'],menu:['Menu (formule)','Me'],client:['Client','Cl'],fsr:['Fournisseur','Fr'],perso:['Personnel','Pe'],app:['Appareil','Ap'],dep:['Dépense exceptionnelle','Dé']};
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* hero : fusion */
+const merge=[['salle',['Caisse','Réservations & plan de salle']],['cuisine',['Écran cuisine','HACCP & températures']],['menu',['Menu','Livraison client']],['clients',['Fidélité','Campagnes SMS & e-mail']],['achats',['Achats & stocks','Approvisionnement']],['equipe',['Équipe & accès','+ Planning (nouveau)']],['finance',['Compta & clôtures']]];
+document.getElementById('merge').innerHTML=merge.map(([k,o])=>`<div class="mg">${o.map((x,i)=>(i?'<div class="plus">+</div>':'')+`<div class="old${x.startsWith('+')?' new':''}">${e(x.replace('+ ',''))}</div>`).join('')}<div class="arr">↓</div><div class="wd" style="background:${W[k].c}">${e(W[k].n)}</div></div>`).join('');
+
+/* modules aujourd'hui */
+const M=[
+['Caisse',1,['Écran de caisse','Ouverture et clôture','Tickets du jour'],['salle']],
+['Écran cuisine',1,['Écran cuisine','Pertes et casse','Fiches techniques'],['cuisine']],
+['Menu',1,['Plats et menus','Écran d’affichage','Affiche papier','Borne de commande','Click & collect','Site, QR codes et fidélité'],['menu']],
+['Achats & stocks',1,['Liste urgente','Intégration achat','Liste complète','Inventaire et comptage','Listes créées'],['achats']],
+['Équipe & accès',1,['Personnel et codes','Rôles et droits','Appareils','Journal des connexions'],['equipe']],
+['Réservations & plan de salle',0,['Plan de salle','Réservations en ligne','Empreinte bancaire','Liste d’attente'],['salle']],
+['Fidélité',0,['Fiche client unique','Points ou visites','Cartes cadeaux'],['clients']],
+['Campagnes SMS & e-mail',0,['Clients perdus','Anniversaires','Offres ciblées'],['clients']],
+['Livraison et approvisionnement',0,['Livraison par vos livreurs','Tournées','Courses par le livreur'],['menu','achats']],
+['HACCP & températures',0,['Relevés de températures','Plan de nettoyage','Traçabilité DLC','Étiquettes'],['cuisine']],
+['Compta & clôtures',0,['Clôtures certifiées','Export comptable','Résultat du jour','Facture électronique'],['finance']]];
+document.getElementById('auj-cards').innerHTML=M.map(([n,a,t,w])=>`<div class="mc${a?'':' off'}"><h3>${e(n)}<span class="tag">${a?'Construit':'À découvrir'}</span></h3><div class="chips">${t.map(x=>`<span class="chip">${e(x)}</span>`).join('')}</div><div class="goes">→ ${w.map(k=>`<span class="dot" style="background:${W[k].c}"></span>${e(W[k].n)}`).join(' &nbsp;+&nbsp; ')}</div>${t.length>5?'<div class="goes" style="color:var(--menu);margin-top:4px">6 outils : au-dessus de la règle des 3 à 5</div>':''}</div>`).join('');
+
+/* 7 mondes : outils [nom, fiches] */
+const T={
+salle:{p:'Tout ce qui se passe entre la porte et l’encaissement.',a:'Caisse + Réservations & plan de salle',t:[['Écran de caisse',['plat','menu','client']],['Plan de salle & réservations',['client']],['Ouverture et clôture',['perso']],['Tickets du jour',['plat','menu','client']]],k:'CA du jour, caisses par personne, couverts réservés, ventes par heure'},
+cuisine:{p:'Produire, tracer, garder la cuisine conforme.',a:'Écran cuisine + HACCP & températures',t:[['Écran cuisine',['plat']],['Fiches techniques',['plat','ing']],['Pertes et casse',['ing','plat']],['Relevés HACCP & DLC',['ing','fourn']]],k:'En cours, ruptures, pertes du jour, relevés manquants'},
+menu:{p:'L’offre et tous les canaux où le client commande.',a:'Menu + livraison client',t:[['Plats et menus',['plat','menu','ing']],['Affichage écran et papier',['plat','menu']],['Borne de commande',['plat','menu','client']],['Click & collect et livraison',['plat','menu','client']],['Site, QR codes et roue',['client']]],k:'Food cost, ventes par canal, commandes en ligne, avis Google obtenus'},
+clients:{p:'Connaître ses clients et les faire revenir.',a:'Fidélité + Campagnes SMS & e-mail',t:[['Fichier clients',['client']],['Points et récompenses',['client','plat']],['Cartes cadeaux',['client']],['Campagnes SMS et e-mail',['client']]],k:'Clients actifs, clients perdus, fréquence de visite, retour des campagnes'},
+achats:{p:'Du seuil d’alerte à la marge réelle.',a:'Achats & stocks + approvisionnement',t:[['Liste urgente',['ing','fourn','fsr']],['Liste complète',['ing','fourn','fsr']],['Intégration achat',['ing','fourn','fsr','dep']],['Inventaire et comptage',['ing','fourn']],['Listes créées et tournées',['fsr']]],k:'Sous le seuil, théorique contre réel, pertes, hausses de prix, valeur du stock'},
+equipe:{p:'Qui travaille, quand, et sur quoi il a la main.',a:'Équipe & accès + Planning (nouveau)',t:[['Personnel et codes',['perso']],['Rôles et droits',['perso']],['Appareils',['app','perso']],['Planning et pointage',['perso']],['Journal des connexions',['perso','app']]],k:'Présents, heures prévues contre pointées, connexions du jour'},
+finance:{p:'Clôturer, déclarer, connaître son résultat.',a:'Compta & clôtures',t:[['Clôtures certifiées',['perso']],['Résultat du jour',['plat','ing','dep']],['Export comptable',['fsr','dep']],['Factures fournisseurs',['fsr','dep']]],k:'Résultat du jour et du mois, TVA à payer, factures à régler'}};
+document.getElementById('worlds').innerHTML=Object.entries(T).map(([k,x])=>{const fs=[...new Set(x.t.flatMap(t=>t[1]))];return `<article class="wc"><div class="wh" style="background:${W[k].c}"><h3>${e(W[k].n)}</h3><p>${e(x.p)}</p></div><div class="wb"><div class="lab">Réunit : ${e(x.a)}</div><div class="tl">${x.t.map((t,i)=>`<div><i style="background:${W[k].c}">${i+1}</i>${e(t[0])}</div>`).join('')}</div><div><div class="lab" style="margin-bottom:5px">Fiches utilisées</div><div class="fi">${fs.map(f=>`<span class="fb">${e(F[f][0])}</span>`).join('')}</div></div><div class="kpi"><span class="lab">Tableau de bord</span><br>${e(x.k)}</div></div></article>`}).join('');
+
+/* bibliothèque : onglets par monde */
+const L={
+ing:{d:'Ce que la cuisine transforme.',t:[['base',['Nom','Famille','Unité','Colis et unités par colis','Portions']],['achats',['Prix d’achat HT','TVA à l’achat','Fournisseur','Seuil d’alerte en unités','Zone de stockage']],['menu',['Coût dans chaque plat','Allergènes affichés']],['cuisine',['Zone de stockage','DLC','Allergènes','Température de conservation']]]},
+fourn:{d:'Emballages, produits d’entretien, consommables.',t:[['base',['Nom','Famille','Colis et unités']],['achats',['Prix d’achat','Fournisseur','Seuil d’alerte']],['cuisine',['Zone de stockage','Usage hygiène']]]},
+plat:{d:'Ce que le client achète.',t:[['base',['Nom','Catégorie']],['menu',['Prix de vente TTC','TVA','Description client (site, borne)','Allergènes calculés']],['salle',['Prix en caisse','Disponible ou épuisé']],['cuisine',['Temps de préparation','Recette et fiche technique']],['achats',['Coût de revient','Marge']],['clients',['Points de fidélité']]]},
+menu:{d:'Formules et menus composés.',t:[['base',['Nom','Catégorie']],['menu',['Prix TTC','Composition']],['salle',['Choix à la prise de commande']],['achats',['Coût de revient','Marge']]]},
+client:{d:'La porte d’entrée : click & collect, fidélité, réservation.',t:[['base',['Nom','Téléphone','E-mail','Consentement']],['menu',['Commandes en ligne','Avis Google déposé']],['salle',['Tickets','Réservations']],['clients',['Points et visites','Anniversaire','Campagnes reçues']]]},
+fsr:{d:'À qui on commande.',t:[['base',['Nom','E-mail de commande','Jours de livraison']],['achats',['Commande déléguée à','Réclamations','Hausses de prix','Listes en cours']],['finance',['Factures','Montants dus']]]},
+perso:{d:'Chaque personne de l’équipe.',t:[['base',['Nom','Rôle']],['equipe',['Code','Mondes autorisés','Postes autorisés','Planning']],['salle',['Caisse ouverte à son nom','Écarts de caisse']]]},
+app:{d:'Chaque poste : caisse, tablette, écran, borne.',t:[['base',['Nom du poste']],['equipe',['Mondes affichés','Personnes autorisées','Journal']]]},
+dep:{d:'Type de fiche créé par l’utilisateur (exemple).',t:[['base',['Libellé','Montant','Date']],['achats',['Fournisseur']],['finance',['Catégorie comptable']]]}};
+const used=f=>Object.entries(T).flatMap(([k,x])=>x.t.filter(t=>t[1].includes(f)).map(t=>[k,t[0]]));
+let cur='plat';
+const draw=()=>{
+document.getElementById('stack').innerHTML=Object.keys(F).map(f=>`<button class="fbtn${f===cur?' on':''}" role="tab" aria-selected="${f===cur}" data-f="${f}"><span class="ico">${F[f][1]}</span>${e(F[f][0])}<small>${L[f].t.length-1} monde${L[f].t.length>2?'s':''}</small></button>`).join('');
+const x=L[cur],u=used(cur);
+document.getElementById('sheet').innerHTML=`<div class="sh"><h3>Fiche ${e(F[cur][0].toLowerCase())}</h3><p>${e(x.d)}</p></div><div class="tabs">${x.t.map(([k,fs])=>{const b=k==='base',c=b?'var(--ink)':W[k].c;return `<div class="tab" style="--c:${c}"><h4>${b?'':`<span class="dot" style="background:${c}"></span>`}${b?'Onglet commun':e(W[k].n)}</h4><ul>${fs.map(v=>`<li>${e(v)}</li>`).join('')}</ul></div>`}).join('')}</div><div class="uses"><b>Écrans qui l’utilisent (${u.length})</b><div class="fi">${u.map(([k,n])=>`<span class="fb" style="border-color:${W[k].c}">${e(n)}</span>`).join('')}</div></div>`;
+document.querySelectorAll('#mx thead button').forEach(b=>b.classList.toggle('on',b.dataset.f===cur));
+document.querySelectorAll('#mx td[data-f]').forEach(td=>td.classList.toggle('hl',td.dataset.f===cur));
+document.querySelectorAll('#mx tr[data-r]').forEach(tr=>tr.classList.toggle('dim',!tr.dataset.r.split(',').includes(cur)));
+};
+
+/* matrice */
+const fk=Object.keys(F);
+document.getElementById('mx').innerHTML=`<thead><tr><th>Écran</th>${fk.map(f=>`<th><button data-f="${f}">${e(F[f][0].split(' ')[0])}</button></th>`).join('')}</tr></thead><tbody>${Object.entries(T).map(([k,x])=>`<tr class="grp"><td colspan="${fk.length+1}"><span class="dot" style="background:${W[k].c}"></span> ${e(W[k].n)}</td></tr>`+x.t.map(t=>`<tr data-r="${t[1].join(',')}"><td>${e(t[0])}</td>${fk.map(f=>`<td data-f="${f}">${t[1].includes(f)?`<span class="pt" style="--c:${W[k].c}" aria-label="utilise"></span>`:''}</td>`).join('')}</tr>`).join('')).join('')}</tbody>`;
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-f]');if(b&&b.tagName==='BUTTON'){cur=b.dataset.f;draw();}});
+draw();
+
+/* questions */
+const Q=[['Livraison : coupée en deux ou un monde à part ?','Proposé : la livraison client va dans Menu, l’approvisionnement dans Achats. Un monde Logistique séparé seulement si le client a une vraie flotte de livreurs.'],
+['Site, QR codes et roue : Menu ou Clients ?','Aujourd’hui dans Menu, comme demandé. Ils remplissent pourtant le fichier clients et la fidélité : à confirmer.'],
+['Réservations dans Salle & encaissement ?','Même lieu, même équipe, même écran de salle. À valider avec les restaurants qui réservent beaucoup.'],
+['HACCP dans Cuisine ?','Logique pour un restaurant indépendant. Un groupe avec un responsable qualité pourrait vouloir un monde à part.'],
+['Planning et pointage','Nouvel outil proposé dans Équipe. À confirmer avant de l’ajouter à la démo.'],
+['Un monde = un prix ?','Quels mondes sont dans l’offre de base, lesquels en option, et ce que couvrent les frais de mise en place.'],
+['Qui crée un type de fiche ?','Le patron seulement, ou aussi le manager ? Et qui choisit les caractéristiques visibles par monde.']];
+document.getElementById('qs').innerHTML=Q.map(([a,b])=>`<div class="q"><b>${e(a)}</b><span>${e(b)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
